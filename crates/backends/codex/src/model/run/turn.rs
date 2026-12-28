@@ -1056,7 +1056,9 @@ impl ModelRun {
         resumed: bool,
         fork_snapshots: &watch::Sender<Option<ModelCheckpoint>>,
     ) -> Result<String> {
-        session.preserve_inherited_delta = false;
+        if !crate::sim::mutated(crate::sim::Mutation::ResumedDeltaReplayed) {
+            session.preserve_inherited_delta = false;
+        }
         let TurnSteering {
             receiver: steers,
             retained: retained_steers,

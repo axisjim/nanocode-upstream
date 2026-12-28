@@ -166,10 +166,15 @@ fn submitted_output(input: &[Value], prompt: usize) -> Result<(), String> {
             input[output]
         ));
     }
-    if output > prompt {
-        return Err(format!(
-            "the queued prompt at {prompt} precedes the tool output at {output}"
-        ));
+    if output != 0
+        || prompt != 1
+        || input.len() != 2
+        || input[prompt]["type"] != "message"
+        || input[prompt]["role"] != "user"
+    {
+        return Err(
+            "the queued delta must contain only the submitted output then the prompt".to_owned(),
+        );
     }
     Ok(())
 }
